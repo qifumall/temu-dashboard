@@ -660,7 +660,7 @@ function fin(list){
   const orders=new Set(list.map(r=>r.shop+'|'+r.o)).size||1;
   const qty=list.reduce((s,r)=>s+r.q,0)||1;
   const cw=inc?Math.max(0,cost/inc*100):0, fw=inc?Math.max(0,fee/inc*100):0, rw=inc?Math.max(0,refund/inc*100):0, aw=inc?Math.max(0,adv/inc*100):0, pw=inc?Math.max(0,profit/inc*100):0;
-  const mini=[['单均营收',rev/orders],['单均采购成本',cost/orders],['单均运费',lg.ch.length?fee/lg.ch.length:0],['件均采购成本',cost/qty]];
+  const mini=[['单均营收',rev/orders],['单均采购成本',cost/orders],['单均运费',Object.keys(lg.chCnt).length?fee/Object.keys(lg.chCnt).length:0],['件均采购成本',cost/qty]];
   $('finbars').innerHTML=rows.map(r=>r[0]==='§'
    ?`<div class="finrow" style="margin:2px 0 0;padding-top:11px;border-top:1px dashed #2a3340"><div class="fh"><span style="color:#8b95a5">支出项合计</span>
      <b style="color:#ef4444">−¥${f2(exp)}</b></div></div>`
